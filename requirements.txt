@@ -1,0 +1,10 @@
+discord.py>=2.4.0
+faiss-cpu>=1.7.4
+pymupdf>=1.24.0
+aiohttp>=3.9.0
+python-dotenv>=1.0.1
+pydantic>=2.8.2
+structlog>=24.1.0
+numpy>=1.26.0
+pyfiglet>=1.0.2
+cowsay>=6.1
