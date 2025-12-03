@@ -42,7 +42,7 @@ MAX_DISCORD_MESSAGE_LEN = 2000
 CODE_LANG_FALLBACK = "text"
 MAX_TOKENS = 768  # Allow more complete answers while still within reasonable limits
 CONTEXT_CHUNKS = 8  # Number of retrieved chunks to include in prompts
-MAX_UPLOAD_BYTES = 25 * 1024 * 1024  # guardrail for PDF uploads
+MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # guardrail for Discord uploads
 _animation_ran = False
 
 
@@ -429,7 +429,7 @@ async def course_upload(interaction: discord.Interaction, file: discord.Attachme
         await interaction.followup.send("Only PDF uploads are allowed.", ephemeral=True)
         return
     if len(data) > MAX_UPLOAD_BYTES:
-        await interaction.followup.send("File too large. Max 25 MB.", ephemeral=True)
+        await interaction.followup.send("File too large. Max 100 MB.", ephemeral=True)
         return
     try:
         chunk_count = await _index_pdf(

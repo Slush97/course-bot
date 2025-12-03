@@ -37,7 +37,7 @@ log = get_logger(__name__)
 embedder = OllamaEmbedder(settings.ollama_base_url, settings.embed_model)
 store = FileSystemStore(settings.data_dir)
 metadata_store = SQLiteMetadataStore(settings.data_dir)
-MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # local ingest cap; adjust if needed
 
 
 def _get_index(course_id: str, embed_dim: int) -> CourseIndex:
